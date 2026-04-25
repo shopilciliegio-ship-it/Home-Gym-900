@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Allenamento — Home Gym 900 | 8 Settimane</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --surface2: #222222;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0ede8;
+    --text2: #9a9490;
+    --text3: #5a5550;
+    --amber: #f0a030;
+    --amber2: #c07820;
+    --amber-bg: rgba(240,160,48,0.10);
+    --amber-bg2: rgba(240,160,48,0.20);
+    --green: #3db87a;
+    --green-bg: rgba(61,184,122,0.10);
+    --blue: #5b9cf6;
+    --blue-bg: rgba(91,156,246,0.10);
+    --red: #e05555;
+    --red-bg: rgba(224,85,85,0.10);
+    --purple: #9f7aea;
+    --purple-bg: rgba(159,122,234,0.10);
+    --teal: #38b2ac;
+    --teal-bg: rgba(56,178,172,0.10);
+    --r: 10px;
+    --r-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 0;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .page-header-inner {
+    max-width: 960px; margin: 0 auto; padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .logo { display: flex; align-items: center; gap: 0.75rem; }
+  .logo-icon {
+    width: 38px; height: 38px; background: var(--amber); border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; }
+  .logo-text { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+  .logo-sub { font-size: 11px; color: var(--text2); font-family: 'DM Mono', monospace; }
+  .header-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 500; padding: 4px 10px;
+    border-radius: 99px; border: 1px solid var(--border2);
+    color: var(--text2); font-family: 'DM Mono', monospace;
+  }
+  .badge.amber { background: var(--amber-bg2); border-color: var(--amber); color: var(--amber); }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 2rem; }
+
+  /* ── STAT CARDS ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 2rem; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.25rem;
+  }
+  .stat-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .stat-value { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+  .stat-sub { font-size: 12px; color: var(--text3); margin-top: 2px; font-family: 'DM Mono', monospace; }
+  .stat-card.highlight { border-color: var(--amber); background: var(--amber-bg); }
+  .stat-card.highlight .stat-value { color: var(--amber); }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text3); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::after { content:''; flex:1; height:1px; background: var(--border); }
+
+  /* ── PHASE BAR ── */
+  .phase-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+  .phase-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 0.875rem 1rem;
+    cursor: pointer; transition: all 0.2s; user-select: none;
+  }
+  .phase-pill:hover { border-color: var(--border2); }
+  .phase-pill.active { background: var(--amber-bg2); border-color: var(--amber); }
+  .phase-pill-num { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; margin-bottom: 3px; }
+  .phase-pill-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .phase-pill.active .phase-pill-name { color: var(--amber); }
+  .phase-pill-weeks { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .phase-pill-intensity { margin-top: 6px; }
+  .intensity-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    margin-right: 2px; background: var(--border2);
+  }
+  .intensity-dot.on { background: var(--amber); }
+
+  /* ── WEEK SELECTOR ── */
+  .week-row { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .week-btn {
+    padding: 6px 14px; border-radius: var(--r-sm);
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text2); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+  }
+  .week-btn:hover { border-color: var(--border2); color: var(--text); }
+  .week-btn.active { background: var(--amber); border-color: var(--amber); color: #000; }
+
+  /* ── PHASE INFO BOX ── */
+  .phase-info-box {
+    background: var(--amber-bg); border: 1px solid var(--amber2);
+    border-radius: var(--r); padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+    border-left: 3px solid var(--amber);
+  }
+  .phase-info-title { font-size: 13px; font-weight: 600; color: var(--amber); margin-bottom: 4px; }
+  .phase-info-text { font-size: 13px; color: #d4a050; line-height: 1.6; }
+
+  /* ── CALENDAR ── */
+  .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+  .day-cell {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 10px 6px; text-align: center;
+    min-height: 90px; transition: all 0.15s;
+  }
+  .day-cell.training { cursor: pointer; border-color: var(--border2); }
+  .day-cell.training:hover { border-color: var(--amber); background: var(--amber-bg); }
+  .day-cell.selected { background: var(--amber); border-color: var(--amber); }
+  .day-name-lbl { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .day-cell.selected .day-name-lbl { color: rgba(0,0,0,0.6); }
+  .day-session-icon { font-size: 22px; margin: 4px 0; }
+  .day-session-lbl { font-size: 11px; font-weight: 600; color: var(--text); }
+  .day-cell.selected .day-session-lbl { color: #000; }
+  .day-muscle-tag {
+    display: inline-block; margin-top: 5px; font-size: 9px; padding: 2px 6px;
+    border-radius: 99px; background: var(--amber-bg2); color: var(--amber);
+    font-weight: 500; font-family: 'DM Mono', monospace;
+  }
+  .day-cell.selected .day-muscle-tag { background: rgba(0,0,0,0.2); color: rgba(0,0,0,0.8); }
+  .day-rest-icon { font-size: 16px; margin: 14px 0 6px; color: var(--text3); }
+  .day-rest-lbl { font-size: 11px; color: var(--text3); }
+
+  /* ── WORKOUT PANEL ── */
+  .workout-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.5rem; margin-bottom: 2rem;
+  }
+  .workout-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem;
+  }
+  .workout-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+  .workout-focus { font-size: 13px; color: var(--text2); margin-top: 3px; }
+  .workout-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .workout-tag {
+    font-size: 11px; padding: 4px 10px; border-radius: 99px;
+    border: 1px solid var(--border2); color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+  .workout-tag.amber { border-color: var(--amber); color: var(--amber); background: var(--amber-bg); }
+  .no-session {
+    text-align: center; padding: 3rem; color: var(--text3); font-size: 14px;
+    border: 1px dashed var(--border2); border-radius: var(--r);
+    margin-bottom: 2rem;
+  }
+  .no-session-icon { font-size: 32px; margin-bottom: 0.5rem; }
+
+  /* ── EXERCISE ROWS ── */
+  .ex-list { display: flex; flex-direction: column; gap: 10px; }
+  .ex-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 12px; transition: border-color 0.15s;
+  }
+  .ex-row:hover { border-color: var(--border2); }
+  .ex-preview {
+    width: 64px; height: 64px; flex-shrink: 0;
+    border-radius: var(--r-sm); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ex-preview svg { width: 100%; height: 100%; }
+  .ex-info { flex: 1; min-width: 0; }
+  .ex-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .ex-muscle {
+    font-size: 10px; font-weight: 500; font-family: 'DM Mono', monospace;
+    padding: 2px 7px; border-radius: 99px; display: inline-block; margin-top: 3px;
+  }
+  .ex-desc { font-size: 12px; color: var(--text2); margin-top: 4px; line-height: 1.5; }
+  .ex-sets-col { text-align: right; flex-shrink: 0; }
+  .ex-sets-num { font-size: 15px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; }
+  .ex-load { font-size: 12px; color: var(--amber); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .ex-rest-note { font-size: 11px; color: var(--text3); }
+
+  /* ── PROGRESS ── */
+  .progress-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.5rem; margin-bottom: 2rem;
+  }
+  .weight-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin: 1rem 0; }
+  .weight-inp-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .weight-inp-wrap label { font-size: 10px; color: var(--text3); text-align: center; font-family: 'DM Mono', monospace; }
+  .weight-inp-wrap input {
+    font-size: 13px; padding: 7px 4px; border-radius: var(--r-sm);
+    border: 1px solid var(--border2); background: var(--surface2);
+    color: var(--text); text-align: center; width: 100%;
+    font-family: 'DM Mono', monospace; transition: border-color 0.15s;
+  }
+  .weight-inp-wrap input:focus { outline: none; border-color: var(--amber); }
+  .progress-bar-outer { background: var(--surface2); border-radius: 99px; height: 10px; overflow: hidden; margin: 0.75rem 0 0.5rem; }
+  .progress-bar-inner { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--amber2), var(--amber)); transition: width 0.5s ease; }
+  .progress-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); font-family: 'DM Mono', monospace; }
+  .progress-pct { color: var(--amber); font-weight: 600; }
+
+  /* ── TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 2rem; }
+  .tip-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 1.25rem;
+  }
+  .tip-icon { font-size: 22px; margin-bottom: 8px; }
+  .tip-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .tip-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    border-top: 1px solid var(--border); padding: 1.5rem 2rem;
+    text-align: center; font-size: 12px; color: var(--text3);
+    font-family: 'DM Mono', monospace; max-width: 960px; margin: 0 auto;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .phase-track { grid-template-columns: repeat(2, 1fr); }
+    .calendar { grid-template-columns: repeat(4, 1fr); }
+    .weight-grid { grid-template-columns: repeat(4, 1fr); }
+    .tips-grid { grid-template-columns: 1fr; }
+    .page-header-inner { flex-direction: column; align-items: flex-start; }
+    .main { padding: 1rem; }
+    .workout-header { flex-direction: column; gap: 0.75rem; }
+  }
+  @media (max-width: 480px) {
+    .calendar { grid-template-columns: repeat(2, 1fr); }
+    .ex-desc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="8" width="4" height="4" rx="1" fill="#000"/>
+          <rect x="14" y="8" width="4" height="4" rx="1" fill="#000"/>
+          <rect x="6" y="6" width="8" height="8" rx="2" fill="#000"/>
+          <rect x="9" y="3" width="2" height="14" rx="1" fill="#000"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">Piano Allenamento</div>
+        <div class="logo-sub">Home Gym 900 · Decathlon</div>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge">175 cm · 92 kg</span>
+      <span class="badge">Obiettivo: 82 kg</span>
+      <span class="badge amber">8 Settimane · 3×/sett.</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- STATS -->
+  <div class="stats-grid" style="margin-top:1.5rem">
+    <div class="stat-card">
+      <div class="stat-label">Peso attuale</div>
+      <div class="stat-value">92 kg</div>
+      <div class="stat-sub">BMI 30.1</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="stat-label">Obiettivo</div>
+      <div class="stat-value">82 kg</div>
+      <div class="stat-sub">BMI 26.8</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Da perdere</div>
+      <div class="stat-value">10 kg</div>
+      <div class="stat-sub">~1.25 kg/sett.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Durata</div>
+      <div class="stat-value">8 sett.</div>
+      <div class="stat-sub">24 sessioni totali</div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="section-label">Fasi del programma</div>
+  <div class="phase-track" id="phaseTrack"></div>
+
+  <!-- WEEK SELECTOR -->
+  <div class="section-label">Settimana</div>
+  <div class="week-row" id="weekRow"></div>
+
+  <!-- PHASE INFO -->
+  <div id="phaseInfo" class="phase-info-box"></div>
+
+  <!-- CALENDAR -->
+  <div class="section-label">Calendario settimanale</div>
+  <div class="calendar" id="calendar"></div>
+
+  <!-- WORKOUT PANEL -->
+  <div id="workoutPanel"></div>
+
+  <!-- PROGRESS -->
+  <div class="section-label">Traccia il tuo peso</div>
+  <div class="progress-section">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem">
+      <div style="font-size:14px; font-weight:600">Andamento peso — inserisci ogni settimana</div>
+      <div id="progressPct" class="progress-pct" style="font-size:14px; font-family:'DM Mono',monospace">0% completato</div>
+    </div>
+    <div class="weight-grid" id="weightGrid"></div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-labels">
+      <span>92 kg (start)</span>
+      <span id="progressMid">—</span>
+      <span>82 kg (obiettivo)</span>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section-label">Consigli chiave</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🥗</div>
+      <div class="tip-title">Deficit calorico</div>
+      <div class="tip-text">Mira a 400-500 kcal di deficit al giorno. Dai priorità alle proteine (1.8-2 g per kg di peso), verdure di stagione e carboidrati complessi a basso indice glicemico.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <div class="tip-title">Idratazione</div>
+      <div class="tip-text">Almeno 2.5L di acqua al giorno, soprattutto nelle giornate di allenamento. Evita bevande zuccherate, succhi e alcolici — sono calorie vuote che ostacolano il dimagrimento.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">😴</div>
+      <div class="tip-title">Sonno e recupero</div>
+      <div class="tip-text">7-8 ore di sonno per notte. Il grasso si mobilizza e il muscolo si costruisce nel recupero, non durante l'allenamento. Il cortisolo alto da sonno carente blocca il dimagrimento.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📈</div>
+      <div class="tip-title">Sovraccarico progressivo</div>
+      <div class="tip-text">Quando completi tutte le serie con 2 ripetizioni di margine per 2 sessioni consecutive, aumenta il carico di 5 kg. Questo è il motore dei progressi.</div>
+    </div>
+  </div>
+
+</main>
+
+<div class="page-footer">
+  Piano generato con AI · Solo per uso personale · Consulta un medico prima di iniziare qualsiasi programma di allenamento
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+
+const phases = [
+  {
+    id: 0, name: "Adattamento", weeks: [1,2], sets: 3,
+    reps: "15–20", intensity: "Leggero", loadFactor: 0.60, dots: 1,
+    tip: "Settimane 1-2: impara i movimenti. Carichi leggeri, esecuzione lenta e controllata. Lascia 2-3 ripetizioni di margine. Riposo 60-90 sec tra le serie. L'obiettivo è sentire il muscolo lavorare, non sfinirsi."
+  },
+  {
+    id: 1, name: "Costruzione", weeks: [3,4], sets: 3,
+    reps: "12–15", intensity: "Medio", loadFactor: 0.72, dots: 2,
+    tip: "Settimane 3-4: aumenta i carichi del ~20%. Ora conosci i movimenti — puoi spingere di più. Riposo 60 sec. Aggiungi 10-15 min di camminata veloce o cyclette dopo ogni sessione per massimizzare il brucia-grassi."
+  },
+  {
+    id: 2, name: "Intensità", weeks: [5,6], sets: 4,
+    reps: "10–12", intensity: "Medio-alto", loadFactor: 0.84, dots: 3,
+    tip: "Settimane 5-6: 4 serie per esercizio, carichi più pesanti. Dovrai faticare! Riposo 45-60 sec. Nei giorni di riposo considera 20-30 min di cardio leggero (camminata, bici) per accelerare il deficit calorico."
+  },
+  {
+    id: 3, name: "Peak", weeks: [7,8], sets: 4,
+    reps: "8–10", intensity: "Alto", loadFactor: 0.96, dots: 4,
+    tip: "Settimane 7-8: massima intensità. Carica il massimo mantenendo tecnica corretta. Nella Sessione C esegui gli esercizi a circuito (senza pausa tra gli esercizi, poi 90 sec di riposo dopo il giro completo). Sei quasi arrivato!"
+  }
+];
+
+const baseLoads = {
+  chestPress: 25, butterfly: 20, latPulldown: 30, cableRow: 25,
+  shoulderPress: 20, tricepPush: 20, bicepCurl: 15,
+  legExtension: 25, legCurl: 20, lunges: 0, abduction: 15,
+  crunch: 0, plank: 0
+};
+
+const exercises = {
+  chestPress: {
+    name: "Chest Press", muscle: "Petto",
+    color: "#e05555", bg: "rgba(224,85,85,0.12)",
+    desc: "Seduta all'attrezzo, spingi le maniglie in avanti fino all'estensione del braccio. Ritorno lento.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(224,85,85,0.15)" rx="8"/>
+      <!-- machine frame -->
+      <rect x="4" y="10" width="4" height="44" fill="#555" rx="2"/>
+      <rect x="56" y="10" width="4" height="44" fill="#555" rx="2"/>
+      <!-- seat -->
+      <rect x="20" y="42" width="24" height="5" fill="#666" rx="2"/>
+      <rect x="28" y="47" width="8" height="6" fill="#666" rx="1"/>
+      <!-- handles -->
+      <line x1="8" y1="26" x2="22" y2="30" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="56" y1="26" x2="42" y2="30" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- person: head -->
+      <circle cx="32" cy="18" r="5" fill="#f0a030"/>
+      <!-- torso -->
+      <line x1="32" y1="23" x2="32" y2="40" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms pushing -->
+      <line x1="32" y1="27" x2="20" y2="30" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="27" x2="44" y2="30" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- legs -->
+      <line x1="32" y1="40" x2="26" y2="52" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="40" x2="38" y2="52" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arrow -->
+      <line x1="38" y1="28" x2="44" y2="28" stroke="#e05555" stroke-width="2" stroke-linecap="round" marker-end="url(#arr)"/>
+      <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e05555"/></marker></defs>
+    </svg>`
+  },
+  butterfly: {
+    name: "Butterfly", muscle: "Petto",
+    color: "#e05555", bg: "rgba(224,85,85,0.12)",
+    desc: "Braccia aperte sui cuscinetti laterali, avvicina i gomiti davanti al petto. Movimento lento e controllato.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(224,85,85,0.15)" rx="8"/>
+      <!-- frame -->
+      <rect x="4" y="8" width="3" height="48" fill="#555" rx="2"/>
+      <rect x="57" y="8" width="3" height="48" fill="#555" rx="2"/>
+      <!-- pads -->
+      <rect x="7" y="24" width="10" height="5" fill="#777" rx="3"/>
+      <rect x="47" y="24" width="10" height="5" fill="#777" rx="3"/>
+      <!-- seat -->
+      <rect x="22" y="44" width="20" height="5" fill="#666" rx="2"/>
+      <!-- person head -->
+      <circle cx="32" cy="16" r="5" fill="#f0a030"/>
+      <!-- torso -->
+      <line x1="32" y1="21" x2="32" y2="42" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms wide -->
+      <line x1="32" y1="26" x2="17" y2="26" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="26" x2="47" y2="26" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arrows inward -->
+      <line x1="20" y1="29" x2="28" y2="29" stroke="#e05555" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="44" y1="29" x2="36" y2="29" stroke="#e05555" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- legs -->
+      <line x1="32" y1="42" x2="26" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="42" x2="38" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`
+  },
+  latPulldown: {
+    name: "Lat Machine", muscle: "Dorsali",
+    color: "#5b9cf6", bg: "rgba(91,156,246,0.12)",
+    desc: "Seduto, tira la barra larga verso il petto. Gomiti giù e indietro. Mantieni il petto alto.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(91,156,246,0.15)" rx="8"/>
+      <!-- frame vertical -->
+      <rect x="30" y="4" width="4" height="22" fill="#555" rx="2"/>
+      <!-- bar top -->
+      <rect x="10" y="6" width="44" height="4" fill="#777" rx="2"/>
+      <!-- cable and pulley -->
+      <circle cx="32" cy="8" r="3" fill="#888"/>
+      <line x1="32" y1="11" x2="32" y2="26" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- bar to pull -->
+      <rect x="18" y="26" width="28" height="4" fill="#999" rx="2"/>
+      <!-- seat -->
+      <rect x="20" y="44" width="24" height="5" fill="#666" rx="2"/>
+      <rect x="28" y="49" width="8" height="5" fill="#666" rx="1"/>
+      <!-- person head -->
+      <circle cx="32" cy="16" r="5" fill="#f0a030"/>
+      <!-- torso leaning back slightly -->
+      <line x1="32" y1="21" x2="31" y2="42" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms up pulling bar -->
+      <line x1="32" y1="24" x2="22" y2="30" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="24" x2="42" y2="30" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- legs -->
+      <line x1="31" y1="42" x2="25" y2="53" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="31" y1="42" x2="37" y2="53" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arrow down -->
+      <line x1="32" y1="17" x2="32" y2="23" stroke="#5b9cf6" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  cableRow: {
+    name: "Rematore al cavo", muscle: "Dorsali",
+    color: "#5b9cf6", bg: "rgba(91,156,246,0.12)",
+    desc: "Seduto di fronte alla carrucola bassa, tira la maniglia verso l'ombelico. Gomiti vicini al corpo.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(91,156,246,0.15)" rx="8"/>
+      <!-- machine side -->
+      <rect x="2" y="8" width="8" height="48" fill="#555" rx="2"/>
+      <circle cx="6" cy="30" r="4" fill="#888"/>
+      <!-- cable line -->
+      <line x1="10" y1="30" x2="34" y2="30" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- handle -->
+      <rect x="32" y="27" width="5" height="6" fill="#999" rx="2"/>
+      <!-- seat -->
+      <rect x="20" y="46" width="20" height="5" fill="#666" rx="2"/>
+      <!-- person head -->
+      <circle cx="42" cy="20" r="5" fill="#f0a030"/>
+      <!-- torso bent -->
+      <line x1="42" y1="25" x2="36" y2="42" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms pulling back -->
+      <line x1="38" y1="30" x2="34" y2="30" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="38" y1="32" x2="34" y2="32" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- legs -->
+      <line x1="36" y1="42" x2="30" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="36" y1="42" x2="42" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arrow -->
+      <line x1="30" y1="28" x2="36" y2="28" stroke="#5b9cf6" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  shoulderPress: {
+    name: "Shoulder Press", muscle: "Spalle",
+    color: "#f0a030", bg: "rgba(240,160,48,0.12)",
+    desc: "Seduto, spingi le maniglie verso l'alto. Non iperestendere la schiena. Scendi lentamente.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(240,160,48,0.15)" rx="8"/>
+      <!-- frame -->
+      <rect x="4" y="6" width="4" height="52" fill="#555" rx="2"/>
+      <rect x="56" y="6" width="4" height="52" fill="#555" rx="2"/>
+      <!-- handles at shoulder height -->
+      <rect x="8" y="28" width="10" height="4" fill="#888" rx="2"/>
+      <rect x="46" y="28" width="10" height="4" fill="#888" rx="2"/>
+      <!-- seat -->
+      <rect x="22" y="46" width="20" height="5" fill="#666" rx="2"/>
+      <!-- person head -->
+      <circle cx="32" cy="18" r="5" fill="#f0a030"/>
+      <!-- torso -->
+      <line x1="32" y1="23" x2="32" y2="44" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms pressing up -->
+      <line x1="32" y1="26" x2="20" y2="18" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="26" x2="44" y2="18" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- hands -->
+      <circle cx="20" cy="17" r="2.5" fill="#f0a030"/>
+      <circle cx="44" cy="17" r="2.5" fill="#f0a030"/>
+      <!-- arrows up -->
+      <line x1="20" y1="16" x2="20" y2="10" stroke="#f0a030" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="44" y1="16" x2="44" y2="10" stroke="#f0a030" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- legs -->
+      <line x1="32" y1="44" x2="26" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="44" x2="38" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`
+  },
+  tricepPush: {
+    name: "Tricep Pushdown", muscle: "Tricipiti",
+    color: "#9f7aea", bg: "rgba(159,122,234,0.12)",
+    desc: "In piedi di fronte alla carrucola alta, gomiti fermi ai fianchi. Spingi la barra/corda verso il basso.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(159,122,234,0.15)" rx="8"/>
+      <!-- frame top -->
+      <rect x="24" y="2" width="16" height="4" fill="#555" rx="2"/>
+      <rect x="30" y="6" width="4" height="16" fill="#555" rx="2"/>
+      <circle cx="32" cy="8" r="3" fill="#888"/>
+      <!-- cable -->
+      <line x1="32" y1="11" x2="32" y2="26" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- bar/handle -->
+      <rect x="24" y="26" width="16" height="4" fill="#999" rx="2"/>
+      <!-- person: head -->
+      <circle cx="32" cy="16" r="5" fill="#f0a030"/>
+      <!-- torso slight lean -->
+      <line x1="32" y1="21" x2="32" y2="44" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms pushing down elbow at side -->
+      <line x1="32" y1="27" x2="26" y2="27" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="26" y1="27" x2="26" y2="38" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="27" x2="38" y2="27" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="38" y1="27" x2="38" y2="38" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- legs -->
+      <line x1="32" y1="44" x2="26" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="44" x2="38" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arrow down -->
+      <line x1="32" y1="32" x2="32" y2="38" stroke="#9f7aea" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  bicepCurl: {
+    name: "Curl Bicipiti", muscle: "Bicipiti",
+    color: "#38b2ac", bg: "rgba(56,178,172,0.12)",
+    desc: "Carrucola bassa, maniglia in basso. Fletti il braccio lentamente verso la spalla. Gomito fermo.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(56,178,172,0.15)" rx="8"/>
+      <!-- machine left -->
+      <rect x="2" y="10" width="6" height="44" fill="#555" rx="2"/>
+      <circle cx="5" cy="52" r="3.5" fill="#888"/>
+      <!-- cable low -->
+      <line x1="8.5" y1="52" x2="30" y2="48" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- person head -->
+      <circle cx="42" cy="14" r="5" fill="#f0a030"/>
+      <!-- torso upright -->
+      <line x1="42" y1="19" x2="42" y2="42" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arm curling -->
+      <line x1="42" y1="24" x2="36" y2="32" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="36" y1="32" x2="30" y2="46" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- other arm resting -->
+      <line x1="42" y1="24" x2="50" y2="32" stroke="#f0a030" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+      <!-- legs -->
+      <line x1="42" y1="42" x2="36" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="42" y1="42" x2="48" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- arrow up -->
+      <line x1="28" y1="44" x2="32" y2="38" stroke="#38b2ac" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  legExtension: {
+    name: "Leg Extension", muscle: "Quadricipiti",
+    color: "#3db87a", bg: "rgba(61,184,122,0.12)",
+    desc: "Seduto, cavigliera alla carrucola bassa. Estendi la gamba fino alla posizione orizzontale. Ritorno lento.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(61,184,122,0.15)" rx="8"/>
+      <!-- seat -->
+      <rect x="16" y="28" width="26" height="6" fill="#555" rx="3"/>
+      <rect x="34" y="34" width="5" height="12" fill="#666" rx="2"/>
+      <!-- leg pad bottom -->
+      <rect x="10" y="46" width="14" height="5" fill="#777" rx="3"/>
+      <!-- person head -->
+      <circle cx="36" cy="18" r="5" fill="#f0a030"/>
+      <!-- torso -->
+      <line x1="36" y1="23" x2="32" y2="30" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms on seat -->
+      <line x1="32" y1="28" x2="24" y2="30" stroke="#f0a030" stroke-width="2" stroke-linecap="round"/>
+      <line x1="32" y1="28" x2="42" y2="30" stroke="#f0a030" stroke-width="2" stroke-linecap="round"/>
+      <!-- leg extending -->
+      <line x1="32" y1="34" x2="24" y2="44" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="24" y1="44" x2="14" y2="44" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- other leg bent -->
+      <line x1="32" y1="34" x2="40" y2="44" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+      <line x1="40" y1="44" x2="40" y2="54" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+      <!-- arrow -->
+      <line x1="10" y1="40" x2="16" y2="40" stroke="#3db87a" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  legCurl: {
+    name: "Ischio Carrucola", muscle: "Femorali",
+    color: "#3db87a", bg: "rgba(61,184,122,0.12)",
+    desc: "In piedi, cavigliera alla carrucola bassa. Fletti il ginocchio portando il tallone verso il gluteo.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(61,184,122,0.15)" rx="8"/>
+      <!-- machine left -->
+      <rect x="2" y="10" width="6" height="48" fill="#555" rx="2"/>
+      <circle cx="5" cy="55" r="3.5" fill="#888"/>
+      <!-- cable -->
+      <line x1="8.5" y1="55" x2="40" y2="52" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- person head -->
+      <circle cx="46" cy="14" r="5" fill="#f0a030"/>
+      <!-- torso -->
+      <line x1="46" y1="19" x2="46" y2="40" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- support hand on frame -->
+      <line x1="46" y1="26" x2="38" y2="28" stroke="#f0a030" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <!-- supporting leg -->
+      <line x1="46" y1="40" x2="46" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- curling leg -->
+      <line x1="46" y1="40" x2="40" y2="50" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="40" y1="50" x2="40" y2="42" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- ankle cuff -->
+      <circle cx="40" cy="51" r="3" fill="#888"/>
+      <!-- arrow -->
+      <line x1="38" y1="46" x2="38" y2="40" stroke="#3db87a" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  lunges: {
+    name: "Affondi", muscle: "Gambe + Glutei",
+    color: "#63b833", bg: "rgba(99,184,51,0.12)",
+    desc: "Passo lungo in avanti, abbassa il ginocchio posteriore fino a quasi toccare il suolo. Schiena dritta.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(99,184,51,0.15)" rx="8"/>
+      <!-- floor line -->
+      <line x1="4" y1="56" x2="60" y2="56" stroke="#444" stroke-width="1.5"/>
+      <!-- person head -->
+      <circle cx="34" cy="12" r="5" fill="#f0a030"/>
+      <!-- torso upright -->
+      <line x1="34" y1="17" x2="34" y2="34" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- arms slightly out -->
+      <line x1="34" y1="22" x2="26" y2="28" stroke="#f0a030" stroke-width="2" stroke-linecap="round"/>
+      <line x1="34" y1="22" x2="42" y2="28" stroke="#f0a030" stroke-width="2" stroke-linecap="round"/>
+      <!-- front leg forward bent -->
+      <line x1="34" y1="34" x2="44" y2="44" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="44" y1="44" x2="44" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- back leg bent knee down -->
+      <line x1="34" y1="34" x2="26" y2="42" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="26" y1="42" x2="22" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- knee near floor circle -->
+      <circle cx="26" cy="53" r="3" fill="none" stroke="#63b833" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- angle indicator -->
+      <text x="46" y="50" fill="#63b833" font-size="9" font-family="monospace">90°</text>
+    </svg>`
+  },
+  abduction: {
+    name: "Abduzione anca", muscle: "Glutei",
+    color: "#63b833", bg: "rgba(99,184,51,0.12)",
+    desc: "Cavigliera alla carrucola bassa, porta la gamba di lato alzandola. Schiena dritta, no oscillazioni.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(99,184,51,0.15)" rx="8"/>
+      <!-- machine right -->
+      <rect x="56" y="10" width="6" height="48" fill="#555" rx="2"/>
+      <circle cx="59" cy="55" r="3.5" fill="#888"/>
+      <!-- cable -->
+      <line x1="55.5" y1="55" x2="36" y2="52" stroke="#888" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <!-- person head -->
+      <circle cx="22" cy="14" r="5" fill="#f0a030"/>
+      <!-- torso upright, hand on support -->
+      <line x1="22" y1="19" x2="22" y2="40" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="26" x2="30" y2="28" stroke="#f0a030" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      <!-- supporting leg -->
+      <line x1="22" y1="40" x2="22" y2="56" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- abducting leg going right and up -->
+      <line x1="22" y1="40" x2="38" y2="48" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- ankle cuff -->
+      <circle cx="38" cy="49" r="3" fill="#888"/>
+      <!-- arrow outward -->
+      <line x1="30" y1="42" x2="36" y2="46" stroke="#63b833" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  crunch: {
+    name: "Crunch", muscle: "Core / Addominali",
+    color: "#888780", bg: "rgba(136,135,128,0.12)",
+    desc: "Sdraiato, ginocchia flesse. Contrai gli addominali alzando solo le spalle. Non tirare il collo.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(136,135,128,0.15)" rx="8"/>
+      <!-- floor -->
+      <line x1="4" y1="52" x2="60" y2="52" stroke="#444" stroke-width="1.5"/>
+      <!-- mat -->
+      <rect x="8" y="48" width="48" height="4" fill="#333" rx="2"/>
+      <!-- person lying: legs bent -->
+      <line x1="30" y1="48" x2="48" y2="48" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="48" y1="48" x2="44" y2="36" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- torso crunching up -->
+      <line x1="30" y1="48" x2="18" y2="36" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- head up -->
+      <circle cx="15" cy="32" r="5" fill="#f0a030"/>
+      <!-- hands behind head -->
+      <line x1="18" y1="36" x2="12" y2="32" stroke="#f0a030" stroke-width="2" stroke-linecap="round"/>
+      <line x1="18" y1="36" x2="20" y2="30" stroke="#f0a030" stroke-width="2" stroke-linecap="round"/>
+      <!-- abdominal highlight -->
+      <path d="M20 44 Q24 38 28 44" stroke="#888780" stroke-width="1.5" fill="none" stroke-dasharray="2,2"/>
+      <!-- arrow up -->
+      <line x1="16" y1="38" x2="14" y2="32" stroke="#888780" stroke-width="2" stroke-linecap="round"/>
+    </svg>`
+  },
+  plank: {
+    name: "Plank", muscle: "Core",
+    color: "#888780", bg: "rgba(136,135,128,0.12)",
+    desc: "Appoggio sui gomiti e punte dei piedi. Corpo allineato come un'asse. Non alzare il sedere.",
+    svg: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <rect width="64" height="64" fill="rgba(136,135,128,0.15)" rx="8"/>
+      <!-- floor -->
+      <line x1="4" y1="52" x2="60" y2="52" stroke="#444" stroke-width="1.5"/>
+      <!-- mat -->
+      <rect x="8" y="48" width="48" height="4" fill="#333" rx="2"/>
+      <!-- body plank position -->
+      <!-- head -->
+      <circle cx="12" cy="34" r="5" fill="#f0a030"/>
+      <!-- forearms on ground -->
+      <line x1="14" y1="38" x2="20" y2="46" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="20" y1="46" x2="28" y2="46" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- torso horizontal -->
+      <line x1="20" y1="40" x2="52" y2="40" stroke="#f0a030" stroke-width="3" stroke-linecap="round"/>
+      <!-- hips -->
+      <line x1="52" y1="40" x2="56" y2="48" stroke="#f0a030" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- alignment line -->
+      <line x1="10" y1="34" x2="56" y2="40" stroke="#888780" stroke-width="1" stroke-dasharray="4,3" opacity="0.7"/>
+      <!-- timer icon -->
+      <circle cx="52" cy="18" r="8" fill="none" stroke="#888780" stroke-width="1.5"/>
+      <line x1="52" y1="18" x2="52" y2="12" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="52" y1="18" x2="56" y2="18" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`
+  }
+};
+
+const sessionDefs = {
+  A: {
+    name: "Sessione A — Push + Gambe",
+    focus: "Petto · Spalle · Tricipiti · Quadricipiti",
+    exs: ["chestPress","butterfly","shoulderPress","tricepPush","legExtension","lunges","crunch"]
+  },
+  B: {
+    name: "Sessione B — Pull + Core",
+    focus: "Dorsali · Bicipiti · Femorali · Glutei · Core",
+    exs: ["latPulldown","cableRow","bicepCurl","legCurl","abduction","plank"]
+  },
+  C: {
+    name: "Sessione C — Circuito Metabolico",
+    focus: "Full body · Alta intensità · Massimo brucia-grassi",
+    exs: ["chestPress","latPulldown","shoulderPress","legExtension","legCurl","bicepCurl","tricepPush","crunch"]
+  }
+};
+
+const dayNames = ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+const trainingDays = [0,2,4];
+const sessionOrder = ["A","B","C"];
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+const state = { week: 1, selectedDay: null, selectedSession: null, weights: {} };
+
+// ── HELPERS ───────────────────────────────────────────────────────────────
+function getPhase(w) { return phases.find(p => p.weeks.includes(w)); }
+function getLoad(key, phase) {
+  const base = baseLoads[key];
+  if (!base) return null;
+  return Math.round((base * phase.loadFactor) / 5) * 5;
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+function render() {
+  renderPhaseTrack();
+  renderWeekRow();
+  renderPhaseInfo();
+  renderCalendar();
+  renderWorkout();
+  renderWeightGrid();
+}
+
+function renderPhaseTrack() {
+  document.getElementById('phaseTrack').innerHTML = phases.map(p => {
+    const active = p.weeks.includes(state.week);
+    const dots = Array.from({length:4},(_,i) =>
+      `<span class="intensity-dot ${i < p.dots ? 'on' : ''}"></span>`).join('');
+    return `<div class="phase-pill ${active?'active':''}" onclick="goPhase(${p.id})">
+      <div class="phase-pill-num">FASE ${p.id+1}</div>
+      <div class="phase-pill-name">${p.name}</div>
+      <div class="phase-pill-weeks">Sett. ${p.weeks[0]}–${p.weeks[1]}</div>
+      <div class="phase-pill-intensity" style="margin-top:6px">${dots}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderWeekRow() {
+  document.getElementById('weekRow').innerHTML = Array.from({length:8},(_,i) => {
+    const w = i+1;
+    return `<button class="week-btn ${state.week===w?'active':''}" onclick="setWeek(${w})">Sett. ${w}</button>`;
+  }).join('');
+}
+
+function renderPhaseInfo() {
+  const p = getPhase(state.week);
+  document.getElementById('phaseInfo').innerHTML = `
+    <div class="phase-info-title">Fase ${p.id+1}: ${p.name} — ${p.sets} serie × ${p.reps} rip. &nbsp;·&nbsp; Carico: ${p.intensity}</div>
+    <div class="phase-info-text">${p.tip}</div>`;
+}
+
+function renderCalendar() {
+  let si = 0;
+  const ph = getPhase(state.week);
+  document.getElementById('calendar').innerHTML = dayNames.map((d,i) => {
+    const isTrain = trainingDays.includes(i);
+    const sess = isTrain ? sessionOrder[si++] : null;
+    const isSel = state.selectedDay === i;
+    const icons = {A:'💪',B:'🏋️',C:'🔥'};
+    const labels = {A:'Push+Gambe',B:'Pull+Core',C:'Circuito'};
+    if (isTrain) {
+      return `<div class="day-cell training ${isSel?'selected':''}" onclick="selectDay(${i},'${sess}')">
+        <div class="day-name-lbl">${d}</div>
+        <div class="day-session-icon">${icons[sess]}</div>
+        <div class="day-session-lbl">Sess. ${sess}</div>
+        <div class="day-muscle-tag">${labels[sess]}</div>
+      </div>`;
+    } else {
+      return `<div class="day-cell">
+        <div class="day-name-lbl">${d}</div>
+        <div class="day-rest-icon">—</div>
+        <div class="day-rest-lbl">Riposo</div>
+      </div>`;
+    }
+  }).join('');
+}
+
+function renderWorkout() {
+  const panel = document.getElementById('workoutPanel');
+  if (!state.selectedSession) {
+    panel.innerHTML = `<div class="no-session">
+      <div class="no-session-icon">📅</div>
+      Clicca su Lun, Mer o Ven per vedere il piano della sessione
+    </div>`;
+    return;
+  }
+  const phase = getPhase(state.week);
+  const sess = sessionDefs[state.selectedSession];
+  const isC = state.selectedSession === 'C';
+
+  const rows = sess.exs.map(key => {
+    const ex = exercises[key];
+    const load = getLoad(key, phase);
+    const loadStr = load ? `${load} kg` : 'corpo libero';
+    const setsReps = key === 'plank' ? `3 × 30–45 sec` :
+                     key === 'crunch' ? `3 × 20 rip.` :
+                     `${phase.sets} × ${phase.reps}`;
+    return `<div class="ex-row">
+      <div class="ex-preview" style="background:${ex.bg}">${ex.svg}</div>
+      <div class="ex-info">
+        <div class="ex-name">${ex.name}</div>
+        <span class="ex-muscle" style="background:${ex.bg}; color:${ex.color}">${ex.muscle}</span>
+        <div class="ex-desc">${ex.desc}</div>
+      </div>
+      <div class="ex-sets-col">
+        <div class="ex-sets-num">${setsReps}</div>
+        <div class="ex-load">${loadStr}</div>
+        <div class="ex-rest-note">riposo ${phase.id < 2 ? '60–90s' : '45–60s'}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const circuitNote = isC && phase.id >= 2
+    ? `<div style="background:rgba(240,160,48,0.12); border:1px solid #c07820; border-radius:8px; padding:10px 14px; margin-bottom:1rem; font-size:13px; color:#d4a050">
+        ⚡ Fase ${phase.id+1}: esegui gli esercizi a circuito senza pausa tra di loro, poi riposa 90 sec dopo aver completato il giro.
+      </div>` : '';
+
+  panel.innerHTML = `<div class="workout-panel">
+    <div class="workout-header">
+      <div>
+        <div class="workout-title">${sess.name}</div>
+        <div class="workout-focus">${sess.focus}</div>
+      </div>
+      <div class="workout-tags">
+        <span class="workout-tag amber">${phase.sets} serie</span>
+        <span class="workout-tag amber">${phase.reps} rip.</span>
+        ${isC ? '<span class="workout-tag">Circuito</span>' : ''}
+        <span class="workout-tag">Fase ${phase.id+1}</span>
+      </div>
+    </div>
+    ${circuitNote}
+    <div class="section-label" style="margin-bottom:0.75rem">Esercizi della sessione</div>
+    <div class="ex-list">${rows}</div>
+    <div style="margin-top:1rem; font-size:12px; color:var(--text3)">
+      Riscaldamento: 5 min camminata sul posto + rotazioni articolari &nbsp;·&nbsp;
+      Defaticamento: 5 min stretching muscoli coinvolti
+    </div>
+  </div>`;
+}
+
+function renderWeightGrid() {
+  document.getElementById('weightGrid').innerHTML = Array.from({length:8},(_,i) => {
+    const w = i+1;
+    return `<div class="weight-inp-wrap">
+      <label>Sett. ${w}</label>
+      <input type="number" min="75" max="95" step="0.1" placeholder="—"
+        value="${state.weights[w]||''}"
+        oninput="saveWeight(${w},this.value)">
+    </div>`;
+  }).join('');
+  updateProgress();
+}
+
+function updateProgress() {
+  const entries = Object.entries(state.weights).filter(([,v]) => v && v > 0);
+  if (!entries.length) {
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressPct').textContent = '0% completato';
+    document.getElementById('progressMid').textContent = '—';
+    return;
+  }
+  const latestWeek = Math.max(...entries.map(([k]) => +k));
+  const current = +state.weights[latestWeek];
+  const lost = 92 - current;
+  const total = 10;
+  const pct = Math.max(0, Math.min(100, (lost / total) * 100));
+  document.getElementById('progressBar').style.width = pct.toFixed(0) + '%';
+  document.getElementById('progressPct').textContent =
+    `${pct.toFixed(0)}% — ${Math.max(0, current - 82).toFixed(1)} kg ancora`;
+  document.getElementById('progressMid').textContent =
+    `Ora: ${current.toFixed(1)} kg`;
+}
+
+// ── ACTIONS ───────────────────────────────────────────────────────────────
+function setWeek(w) {
+  state.week = w; state.selectedDay = null; state.selectedSession = null;
+  render();
+}
+function goPhase(id) {
+  state.week = phases[id].weeks[0]; state.selectedDay = null; state.selectedSession = null;
+  render();
+}
+function selectDay(dayIdx, sess) {
+  state.selectedDay = dayIdx; state.selectedSession = sess;
+  renderCalendar(); renderWorkout();
+}
+function saveWeight(week, val) {
+  if (val) state.weights[week] = parseFloat(val);
+  else delete state.weights[week];
+  updateProgress();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
